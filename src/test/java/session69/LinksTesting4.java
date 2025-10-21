@@ -1,0 +1,61 @@
+package session69;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LinksTesting4 {
+
+	public static void main(String[] args) throws InterruptedException
+	
+	{
+
+
+			WebDriver driver = new ChromeDriver();
+				
+			driver.get("https://www.amazon.in/");
+				
+			driver.manage().window().maximize();
+			
+			//StaleElementException it changes reference
+			
+			//int x=10;
+
+			WebElement block =driver.findElement(By.xpath("//*[@id=\"navFooter\"]/div[1]/div/div[5]"));
+		
+			List<WebElement> allLinks = block.findElements(By.tagName("a"));
+		
+			System.out.println(allLinks.size());
+			
+			for(int i=0;i<allLinks.size();i++)
+			{
+				WebElement links = allLinks.get(i);
+				
+				System.out.println(links.getAttribute("href"));
+				System.out.println(links.getText());
+				
+				links.click();
+				
+			//	Thread.sleep(3000);
+				
+			//	System.out.println(driver.getCurrentUrl());
+				
+				System.out.println(driver.getTitle());
+				
+				driver.navigate().back();
+				
+				 block =driver.findElement(By.xpath("//*[@id=\"navFooter\"]/div[1]/div/div[5]"));			
+				 allLinks = block.findElements(By.tagName("a"));				
+				
+			}
+
+		
+		
+		
+		driver.quit();
+	}
+
+}
